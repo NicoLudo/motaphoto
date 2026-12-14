@@ -1,6 +1,6 @@
 <?php
 /**
- * Template pour les articles individuels.
+ * Le template pour les articles individuels.
  */
 
 get_header();

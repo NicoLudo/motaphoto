@@ -44,17 +44,22 @@ body {
     margin: auto;
 }
 
-header.site-header, footer.site-footer {
+.site-header__container, footer.site-footer, main.page, section.photos, main.single-photo {
     max-width: 1220px;
     margin: auto;
 }
 
 /* Styles pour l'en-tête et le pied de page */
-header.site-header, footer.site-footer {
+.site-header__container, footer.site-footer {
     display: flex;
     height: 80px;
     justify-content: space-between;
     align-items: center;
+}
+
+header.site-header {
+    box-shadow: 0px 15px 10px #00000005;
+    margin-bottom: 30px;
 }
 
 footer.site-footer {
@@ -95,4 +100,48 @@ ul.site-header__menu > li > a:hover, ul.site-footer__menu > li > a:hover {
     font-weight: bold;
     letter-spacing: 4px;
     font-size: 18px;
+}
+
+/* Page d'accueil */
+section.hero {
+    background-image: url('/wp-content/uploads/2026/12/nathalie-11.webp');
+    background-size: cover;
+    height: 800px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 100px;
+}
+
+section.hero h1 {
+    color: transparent;
+    -webkit-text-stroke: 2px white;
+    font-size: 100px;
+    text-transform: uppercase;
+    font-style: italic;
+    margin: 0;
+}
+
+/* Page single photo */
+
+article.photo {
+    display: flex;
+    justify-content: space-between;
+}
+
+img.photo__image {
+    height: 650px;
+}
+
+.photo__infos {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.photo__infos > h1.photo__title {
+    text-transform: uppercase;
+    font-style: italic;
+    font-size: 60px;
+    font-weight: 100;
 }

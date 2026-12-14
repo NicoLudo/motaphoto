@@ -1,0 +1,98 @@
+/*
+Theme Name: Motaphoto
+Description: Thème personnalisé pour le site de Nathalie Mota.
+Author: Nicolas Ludosan
+Version: 1.0
+*/
+
+/* Polices Google */
+@font-face {
+    font-family: 'SpaceMono';
+    src: url('./assets/fonts/SpaceMono-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'SpaceMono';
+    src: url('./assets/fonts/SpaceMono-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'SpaceMono';
+    src: url('./assets/fonts/SpaceMono-Italic.ttf') format('truetype');
+    font-weight: normal;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'SpaceMono';
+    src: url('./assets/fonts/SpaceMono-BoldItalic.ttf') format('truetype');
+    font-weight: bold;
+    font-style: italic;
+}
+
+:root {
+    --primary-color: #E00000;
+}
+
+/* Styles généraux */
+body {
+    font-family: 'SpaceMono', monospace;
+    margin: auto;
+}
+
+header.site-header, footer.site-footer {
+    max-width: 1220px;
+    margin: auto;
+}
+
+/* Styles pour l'en-tête et le pied de page */
+header.site-header, footer.site-footer {
+    display: flex;
+    height: 80px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+footer.site-footer {
+    justify-content: center;
+    border-top: 1px solid black;
+    height: 45px;
+    max-width: 100%;
+}
+
+ul.site-header__menu, ul.site-footer__menu {
+    display: flex;
+    gap: 50px;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+ul.site-footer__menu {
+    gap: 80px;
+}
+
+ul.site-header__menu > li > a, ul.site-footer__menu > li > a {
+    text-decoration: none;
+    color: black;
+    text-transform: uppercase;
+    transition: 0.3s ease;
+}
+
+ul.site-header__menu > li > a:hover, ul.site-footer__menu > li > a:hover {
+    text-decoration: underline;
+    color: var(--primary-color);
+}
+
+.site-header__title > a {
+    text-decoration: none;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 4px;
+    font-size: 18px;
+}

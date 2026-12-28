@@ -49,6 +49,12 @@ body {
     margin: auto;
 }
 
+h2 {
+    font-size: 25px;
+    text-transform: uppercase;
+    font-weight: 100;
+}
+
 /* Styles pour l'en-tête et le pied de page */
 .site-header__container, footer.site-footer {
     display: flex;
@@ -67,6 +73,7 @@ footer.site-footer {
     border-top: 1px solid black;
     height: 45px;
     max-width: 100%;
+    margin-top: 150px;
 }
 
 ul.site-header__menu, ul.site-footer__menu {
@@ -122,21 +129,17 @@ section.hero h1 {
     margin: 0;
 }
 
+.home header.site-header {
+    margin-bottom: 0;
+}
+
 /* Page single photo */
-
-article.photo {
-    display: flex;
-    justify-content: space-between;
-}
-
-img.photo__image {
-    height: 650px;
-}
-
 .photo__infos {
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
+    border-bottom: 1px solid black;
+    width: 50%;
 }
 
 .photo__infos > h1.photo__title {
@@ -144,4 +147,90 @@ img.photo__image {
     font-style: italic;
     font-size: 60px;
     font-weight: 100;
+    letter-spacing: -5px;
+    line-height: 50px;
+}
+
+.photo__infos p {
+    margin: 10px 0px;
+    text-transform: uppercase;
+}
+
+.photo__infos p:last-child {
+    margin-bottom: 30px;
+}
+
+article.photo {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+img.photo__image {
+    width: 50%;
+    object-fit: contain;
+}
+
+img.photo__image.photo--portrait {
+    height: 700px;
+}
+
+img.photo__image.photo--landscape {
+    height: 450px;
+}
+
+.photo-bottom {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 40px;
+    margin: 40px 0px;
+    align-items: center;
+    border-bottom: 1px solid black;
+}
+
+.photo-contact {
+    display: flex;
+    gap: 100px;
+}
+
+.photo-navigation {
+    display: flex;
+    gap: 50px;
+    justify-content: flex-end;
+}
+
+.photo-navigation__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 20px;
+}
+
+.photo-navigation__arrow span {
+    position: relative;
+    display: block;
+    width: 40px;
+    height: 2px;
+    background-color: black;
+}
+
+.photo-navigation__arrow span::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 6px;
+    height: 6px;
+    border-top: 2px solid black;
+    border-right: 2px solid black;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.photo-navigation__prev span {
+    transform: rotate(180deg);
+}
+
+.photo-navigation__arrow:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
 }

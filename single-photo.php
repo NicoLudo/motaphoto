@@ -50,8 +50,7 @@ get_header();
 	<div class="photo-bottom">
 		<div class="photo-contact">
 			<p>Cette photo vous intéresse ?</p>
-			<!-- À remplacer lorsque le formulaire de contact sera prêt -->
-			<button class="photo-contact__link" href="#">Contactez-nous</button>
+			<button class="photo-contact__link" href="#" data-reference="<?php echo esc_attr( $photo_reference ); ?>">Contactez-nous</button>
 		</div>
 
 		<nav class="photo-navigation">

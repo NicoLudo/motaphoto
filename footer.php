@@ -12,6 +12,7 @@
 	</nav>
 </footer>
 
+<?php get_template_part('template-parts/popup-contact'); ?>
 <?php wp_footer(); ?>
 </body>
 </html>

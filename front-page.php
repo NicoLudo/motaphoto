@@ -11,24 +11,21 @@ get_header();
 		<h1>Photographe Event</h1>
 	</section>
 
-    <section class="photos">
+    <section class="photos photo-cards-grid">
         <?php 
-        // Code pour afficher les photos
+        // Code pour afficher les photos en utilisant le template photo-cards.php
 
-        $photos = get_posts(array(
-            'post_type' => 'photo',
-            'posts_per_page' => 8,
-        ));
+        $photos = new WP_Query(
+            array(
+                'post_type' => 'photo',
+                'posts_per_page' => 8,
+            )
+        );
 
-        if ($photos) {
-            foreach ($photos as $photo) {
-                ?>
-                <div class="photo">
-                    <a class="photo__link" href="<?php echo get_permalink($photo->ID); ?>">
-                        <?php echo get_the_post_thumbnail($photo->ID, 'medium'); ?>
-                    </a>
-                </div>
-                <?php
+        if ( $photos->have_posts() ) {
+            while ( $photos->have_posts() ) {
+                $photos->the_post();
+                get_template_part( 'template-parts/photo-cards', null, array( 'photo_id' => get_the_ID() ) );
             }
         } else {
             echo '<p>Aucune photo trouvée.</p>';

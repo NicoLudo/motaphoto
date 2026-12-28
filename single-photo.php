@@ -66,32 +66,33 @@ get_header();
 
 	<div class="photo-similar">
 		<h2 class="photo-similar__title">Vous aimerez aussi</h2>
-		<div class="photo-similar__grid">
+		<div class="photo-similar__grid photo-cards-grid">
 			<?php
 			// Récupération des photos similaires (même catégorie)
-			if ( !empty( $photo_categories ) ) {
-				$photos = get_posts([
+			$similar_photos = new WP_Query(
+				array(
 					'post_type' => 'photo',
 					'posts_per_page' => 2,
-					'post__not_in' => [ $photo_id ],
-					// wp_list_pluck() est utilisé pour extraire l'ID de la catégorie de la photo actuelle
-					'category__in' => wp_list_pluck( $photo_categories, 'term_id' ),
-					'post_status' => 'publish',
-				]);
+					'post__not_in' => array( $photo_id ),
+					'tax_query' => array(
+						array(
+							'taxonomy' => 'category',
+							// wp_list_pluck() est utilisé pour extraire l'ID de la catégorie de la photo actuelle
+							'terms'    => wp_list_pluck( $photo_categories, 'term_id' ),
+						),
+					),
+				)
+			);
 
-				if ( $photos ) {
-					foreach ( $photos as $photo ) {
-						?>
-						<div class="photo-similar__item">
-							<a class="photo-similar__link" href="<?php echo esc_url( get_permalink( $photo->ID ) ); ?>">
-								<?php echo get_the_post_thumbnail( $photo->ID, 'medium' ); ?>
-							</a>
-						</div>
-						<?php
-					}
-				} else {
-					echo '<p>Aucune photo similaire trouvée.</p>';
+			if ( $similar_photos->have_posts() ) {
+				while ( $similar_photos->have_posts() ) {
+					$similar_photos->the_post();
+
+					// Utilisation du template photo-cards.php
+					get_template_part( 'template-parts/photo-cards', null, array( 'photo_id' => get_the_ID() ) );
 				}
+			} else {
+				echo '<p>Aucune photo similaire trouvée.</p>';
 			}
 			?>
 		</div>

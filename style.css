@@ -234,3 +234,36 @@ img.photo__image.photo--landscape {
     outline: 2px solid var(--primary-color);
     outline-offset: 2px;
 }
+
+/* Popup de contact */
+.popup-contact {
+    width: 600px;
+    padding: 0;
+    border: 4px solid #000;
+}
+
+.popup-contact__title {
+    display: block;
+    overflow: hidden;
+    font-size: 48px;
+    font-style: italic;
+    line-height: 38px;
+    height: 2lh;
+    text-indent: -4ch;
+    text-shadow: 1ch 1lh 0;
+}
+
+/* Cards photos */
+.photo-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 500px;
+    gap: 20px;
+}
+
+.photo-cards-grid img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
